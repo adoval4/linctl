@@ -7,12 +7,26 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"os"
+	"strings"
 	"time"
 )
 
 const (
 	BaseURL = "https://api.linear.app/graphql"
+	// APIURLEnv overrides BaseURL, to point linctl at a Linear-compatible
+	// GraphQL endpoint other than Linear's own.
+	APIURLEnv = "LINEAR_API_URL"
 )
+
+// DefaultURL is the GraphQL endpoint NewClient uses: $LINEAR_API_URL when set,
+// otherwise Linear's.
+func DefaultURL() string {
+	if u := strings.TrimSpace(os.Getenv(APIURLEnv)); u != "" {
+		return u
+	}
+	return BaseURL
+}
 
 type Client struct {
 	httpClient *http.Client
@@ -41,9 +55,9 @@ type GraphQLErrorLocation struct {
 	Column int `json:"column"`
 }
 
-// NewClient creates a new Linear API client
+// NewClient creates a new Linear API client for DefaultURL()
 func NewClient(authHeader string) *Client {
-	return NewClientWithURL(BaseURL, authHeader)
+	return NewClientWithURL(DefaultURL(), authHeader)
 }
 
 // NewClientWithURL creates a new Linear API client with custom URL
