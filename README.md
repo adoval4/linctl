@@ -478,6 +478,13 @@ Authentication credentials are stored securely in `~/.linctl-auth.json`.
 2. Create a new Personal API Key
 3. Run `linctl auth` and paste your key
 
+### Custom endpoint
+Set `LINEAR_API_URL` to point every command, `auth login` included, at a Linear-compatible GraphQL endpoint instead of `https://api.linear.app/graphql`:
+
+```bash
+export LINEAR_API_URL=https://tracker.example.com/graphql
+```
+
 ## 📅 Time-based Filtering
 
 **⚠️ Default Behavior**: To improve performance and prevent overwhelming data loads, list commands **only show items created in the last 6 months by default**. This is especially important for large workspaces.
